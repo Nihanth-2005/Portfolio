@@ -178,19 +178,20 @@ window.addEventListener('scroll', () => {
 });
 
 // Add active navigation highlighting
-const sections = document.querySelectorAll('section[id]');
-const navLinksHighlight = document.querySelectorAll('.nav-link');
+// Highlight current page in navbar
+document.addEventListener("DOMContentLoaded", () => {
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
-window.addEventListener('scroll', () => {
-    let current = '';
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= (sectionTop - 200)) {
-            current = section.getAttribute('id');
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.remove("active");
+
+        const href = link.getAttribute("href");
+
+        if (href === currentPage) {
+            link.classList.add("active");
         }
     });
+});
     
     navLinksHighlight.forEach(link => {
         link.classList.remove('active');
