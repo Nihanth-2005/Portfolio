@@ -57,72 +57,89 @@ if (filterButtons.length > 0 && projectCards.length > 0) {
 }
 
 // Contact Form Handling
-const contactForm = document.getElementById('contactForm');
-const formMessage = document.getElementById('formMessage');
+// const contactForm = document.getElementById('contactForm');
+// const formMessage = document.getElementById('formMessage');
+
+// if (contactForm) {
+//     contactForm.addEventListener('submit', (e) => {
+//         e.preventDefault();
+        
+//         // Get form data
+//         const formData = new FormData(contactForm);
+//         const name = formData.get('name');
+//         const email = formData.get('email');
+//         const subject = formData.get('subject');
+//         const message = formData.get('message');
+        
+//         // Basic validation
+//         if (!name || !email || !subject || !message) {
+//             showFormMessage('Please fill in all required fields.', 'error');
+//             return;
+//         }
+        
+//         // Email validation
+//         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+//         if (!emailRegex.test(email)) {
+//             showFormMessage('Please enter a valid email address.', 'error');
+//             return;
+//         }
+        
+//         // Simulate form submission (in real app, this would send to a server)
+//         const submitButton = contactForm.querySelector('button[type="submit"]');
+//         const originalText = submitButton.innerHTML;
+        
+//         // Show loading state
+//         submitButton.innerHTML = '<span class="btn-text">Sending...</span>';
+//         submitButton.disabled = true;
+        
+//         // Simulate API call
+//         setTimeout(() => {
+//             // Show success message
+//             showFormMessage('Thank you for your message! I\'ll get back to you soon.', 'success');
+            
+//             // Reset form
+//             contactForm.reset();
+            
+//             // Reset button
+//             submitButton.innerHTML = originalText;
+//             submitButton.disabled = false;
+            
+//             // Hide message after 5 seconds
+//             setTimeout(() => {
+//                 formMessage.style.display = 'none';
+//             }, 5000);
+//         }, 1500);
+//     });
+// }
+
+// function showFormMessage(message, type) {
+//     if (formMessage) {
+//         formMessage.textContent = message;
+//         formMessage.className = `form-message ${type}`;
+//         formMessage.style.display = 'block';
+        
+//         // Scroll to message
+//         formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+//     }
+// }
+
+// Contact Form Handling (Netlify Forms)
+const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        // Get form data
-        const formData = new FormData(contactForm);
-        const name = formData.get('name');
-        const email = formData.get('email');
-        const subject = formData.get('subject');
-        const message = formData.get('message');
-        
-        // Basic validation
-        if (!name || !email || !subject || !message) {
-            showFormMessage('Please fill in all required fields.', 'error');
-            return;
-        }
-        
-        // Email validation
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            showFormMessage('Please enter a valid email address.', 'error');
-            return;
-        }
-        
-        // Simulate form submission (in real app, this would send to a server)
+    contactForm.addEventListener("submit", () => {
         const submitButton = contactForm.querySelector('button[type="submit"]');
-        const originalText = submitButton.innerHTML;
-        
-        // Show loading state
-        submitButton.innerHTML = '<span class="btn-text">Sending...</span>';
+
         submitButton.disabled = true;
-        
-        // Simulate API call
-        setTimeout(() => {
-            // Show success message
-            showFormMessage('Thank you for your message! I\'ll get back to you soon.', 'success');
-            
-            // Reset form
-            contactForm.reset();
-            
-            // Reset button
-            submitButton.innerHTML = originalText;
-            submitButton.disabled = false;
-            
-            // Hide message after 5 seconds
-            setTimeout(() => {
-                formMessage.style.display = 'none';
-            }, 5000);
-        }, 1500);
+
+        submitButton.innerHTML = `
+            <span class="btn-text">Sending...</span>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+        `;
     });
 }
-
-function showFormMessage(message, type) {
-    if (formMessage) {
-        formMessage.textContent = message;
-        formMessage.className = `form-message ${type}`;
-        formMessage.style.display = 'block';
-        
-        // Scroll to message
-        formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-}
-
 // Smooth Scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -193,13 +210,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
     
-    navLinksHighlight.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').slice(1) === current) {
-            link.classList.add('active');
-        }
-    });
-});
+//     navLinksHighlight.forEach(link => {
+//         link.classList.remove('active');
+//         if (link.getAttribute('href').slice(1) === current) {
+//             link.classList.add('active');
+//         }
+//     });
+// });
 
 // Typing effect for hero title (optional enhancement)
 const heroTitle = document.querySelector('.hero-title');
